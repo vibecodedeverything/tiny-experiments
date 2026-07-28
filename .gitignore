@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+experiments.db
+CLAUDE.md
+SPEC.md
+.claude/settings.local.json

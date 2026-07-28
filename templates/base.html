@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tiny Experiments{% endblock %}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe4;
+      --fg: #2b2621;
+      --muted: #7a6f60;
+      --border: rgba(43, 38, 33, 0.18);
+      --input-bg: #ebe3d3;
+      --accent: #b4530b;
+      --overdue: #b4530b;
+    }
+    html { background: var(--bg); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+      line-height: 1.4;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--border) 1px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--fg);
+    }
+    h1 {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.01em;
+    }
+    a { color: var(--accent); }
+    .top-link a { color: inherit; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      display: block;
+      text-decoration: none;
+      color: var(--fg);
+    }
+    .card .title {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: 1.1rem;
+    }
+    .status-overdue { color: var(--overdue); }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--input-bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+    }
+    .pact-reminder {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .pact-reminder strong { color: var(--fg); }
+    .pact-reminder ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+    .pact-reminder li { margin-bottom: 0.2rem; }
+    .checkin { border-top: 1px solid var(--border); padding: 0.6rem 0; }
+    .checkin .meta { font-size: 0.85rem; color: var(--muted); }
+    .top-link { font-size: 0.9rem; }
+    .btn-new {
+      display: inline-block;
+      margin: 0.75rem 0 1.75rem;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

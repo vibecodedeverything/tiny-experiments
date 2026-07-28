@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Start an experiment{% endblock %}
+{% block content %}
+  <p class="top-link"><a href="/">&larr; back</a></p>
+  <h1>Start an experiment</h1>
+
+  <div class="pact-reminder">
+    <strong>PACT</strong> &mdash; "I will &#95;&#95;&#95; for &#95;&#95;&#95;."
+    <ul>
+      <li><strong>Purposeful</strong> &mdash; rooted in real curiosity, not "get better at X"</li>
+      <li><strong>Actionable</strong> &mdash; a concrete behavior, not a vague intention</li>
+      <li><strong>Continuous</strong> &mdash; repeated over days or weeks, not months</li>
+      <li><strong>Trackable</strong> &mdash; yes or no, did you do it</li>
+    </ul>
+  </div>
+
+  <form method="post" action="/experiments">
+    <label for="title">Title</label>
+    <input id="title" name="title" required placeholder="Write 500 words before work">
+
+    <label for="pact_text">The pact</label>
+    <textarea id="pact_text" name="pact_text" rows="2" required
+      placeholder="I will write 500 words before opening email, every weekday, for 2 weeks."></textarea>
+
+    <label for="prediction">Prediction &mdash; what do you think will happen? (frozen once you save)</label>
+    <textarea id="prediction" name="prediction" rows="2" required></textarea>
+
+    <label for="cadence_kind">Cadence</label>
+    <select id="cadence_kind" name="cadence_kind" required>
+      <option value="daily">Daily</option>
+      <option value="weekly">N times per week</option>
+    </select>
+
+    <label for="target_count">Times per week (only if weekly)</label>
+    <input id="target_count" name="target_count" type="number" min="1" max="7">
+
+    <label for="started_on">Start date</label>
+    <input id="started_on" name="started_on" type="date" required value="{{ today }}">
+
+    <label for="planned_end_on">End date</label>
+    <input id="planned_end_on" name="planned_end_on" type="date" required>
+
+    <button type="submit">Freeze it</button>
+  </form>
+{% endblock %}

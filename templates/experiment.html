@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ experiment.title }}{% endblock %}
+{% block content %}
+  <p class="top-link"><a href="/">&larr; back</a></p>
+  <h1>{{ experiment.title }}</h1>
+  <p class="muted">{{ experiment.pact_text }}</p>
+  <p class="muted{% if status == 'overdue' %} status-overdue{% endif %}">
+    {% if status == 'closed' %}
+      closed &middot; {{ verdict.decision|capitalize }}
+    {% elif status == 'overdue' %}
+      overdue by {{ -days_remaining }} day{{ 's' if -days_remaining != 1 else '' }}
+    {% else %}
+      {{ days_remaining }} day{{ 's' if days_remaining != 1 else '' }} left
+    {% endif %}
+    &middot; ends {{ experiment.planned_end_on }}
+  </p>
+
+  {% if status == 'closed' %}
+    <div class="card" style="cursor:default;">
+      <div class="title">{{ verdict.decision|capitalize }}</div>
+      <p><strong>Prediction:</strong> {{ experiment.prediction }}</p>
+      {% if verdict.prediction_note %}
+        <p><strong>How wrong were you:</strong> {{ verdict.prediction_note }}</p>
+      {% endif %}
+      {% if verdict.reflection_internal %}
+        <p><strong>What you noticed in yourself:</strong> {{ verdict.reflection_internal }}</p>
+      {% endif %}
+      {% if verdict.reflection_external %}
+        <p><strong>What you noticed around you:</strong> {{ verdict.reflection_external }}</p>
+      {% endif %}
+    </div>
+  {% else %}
+    <form method="post" action="/experiments/{{ experiment.id }}/checkins">
+      <label for="happened_on">Date</label>
+      <input id="happened_on" name="happened_on" type="date" required value="{{ today }}">
+
+      <label>
+        <input type="checkbox" name="did_it" value="true" style="width:auto; display:inline; margin-right:0.5rem;">
+        Did it
+      </label>
+
+      <label for="energy">Energy (1&ndash;5)</label>
+      <input id="energy" name="energy" type="number" min="1" max="5" required>
+
+      <label for="minutes">Minutes (optional)</label>
+      <input id="minutes" name="minutes" type="number" min="0">
+
+      <label for="note">Note</label>
+      <textarea id="note" name="note" rows="2"></textarea>
+
+      <button type="submit">Log it</button>
+    </form>
+  {% endif %}
+
+  {% if status == 'overdue' %}
+    <div class="pact-reminder" style="margin-top:2rem;">
+      <strong>Close it out</strong> &mdash; your prediction was: &ldquo;{{ experiment.prediction }}&rdquo;
+    </div>
+    <form method="post" action="/experiments/{{ experiment.id }}/verdict">
+      <label for="decision">Decision</label>
+      <select id="decision" name="decision" required>
+        <option value="persist">Persist &mdash; prolong the pact</option>
+        <option value="pivot">Pivot &mdash; tweak it and try again</option>
+        <option value="pause">Pause &mdash; quit or hold it</option>
+      </select>
+
+      <label for="prediction_note">How wrong were you?</label>
+      <textarea id="prediction_note" name="prediction_note" rows="2"></textarea>
+
+      <label for="reflection_internal">What did you notice in yourself?</label>
+      <textarea id="reflection_internal" name="reflection_internal" rows="2"></textarea>
+
+      <label for="reflection_external">What did you notice around you &mdash; feedback, results, things that changed?</label>
+      <textarea id="reflection_external" name="reflection_external" rows="2"></textarea>
+
+      <button type="submit">Close the experiment</button>
+    </form>
+  {% endif %}
+
+  <h2 style="margin-top:2.5rem; font-size:1.05rem;">Log</h2>
+  {% if not checkins %}
+    <p class="muted">No check-ins yet.</p>
+  {% endif %}
+  {% for c in checkins %}
+    <div class="checkin">
+      <div>{{ c.happened_on }} &mdash; {{ "did it" if c.did_it else "skipped" }} &middot; energy {{ c.energy }}{% if c.minutes %} &middot; {{ c.minutes }} min{% endif %}</div>
+      {% if c.note %}<div>{{ c.note }}</div>{% endif %}
+      {% if c.happened_on != c.created_at.date() %}
+        <div class="meta">logged {{ c.created_at.date() }}</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endblock %}

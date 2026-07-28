@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tiny Experiments{% endblock %}
+{% block content %}
+  <h1>Tiny Experiments</h1>
+  <a class="btn-new" href="/experiments/new">+ start an experiment</a>
+
+  {% if not rows %}
+    <p class="muted">Nothing running. Start one above.</p>
+  {% endif %}
+
+  {% for row in rows %}
+    <a class="card" href="/experiments/{{ row.experiment.id }}">
+      <div class="title">{{ row.experiment.title }}</div>
+      <div class="muted">{{ row.experiment.pact_text }}</div>
+      <div class="muted{% if row.status == 'overdue' %} status-overdue{% endif %}">
+        {% if row.status == 'closed' %}
+          closed &middot; {{ row.verdict.decision|capitalize }}
+        {% elif row.status == 'overdue' %}
+          overdue by {{ -row.days_remaining }} day{{ 's' if -row.days_remaining != 1 else '' }}
+        {% else %}
+          {{ row.days_remaining }} day{{ 's' if row.days_remaining != 1 else '' }} left
+        {% endif %}
+      </div>
+    </a>
+  {% endfor %}
+{% endblock %}
